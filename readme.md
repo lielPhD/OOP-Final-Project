@@ -1,35 +1,37 @@
 # Project Structure
 
-src/  
-    ∟users/  
-∟Admin.java  
-∟Borrower.java  
-∟Faculty.java  
-∟Student.java  
-    ∟services/  
-∟AuthPage.java  
-∟LogIn.java  
-∟SignIn.java  
-∟BorrowingService.java  
-    ∟databases/  
-∟Users.json  
-∟Admin.json  
-∟Faculty.json  
-∟Students.json  
-    ∟equipments/  
-	∟Equipment.java  
-	∟Laptop.java  
-	∟Projector.java  
-	∟Camera.java  
-	∟Speaker.java  
-	∟Mouse.java  
-	∟Keyboard.java  
-	∟HDMI.java  
-	∟VGA.java  
-	∟ExtensionCord.java  
-	∟PhoneCharger.java  
-	∟LaptopCharger.java  
-    ∟Main.java
+```text
+src/
+├── users/
+│   ├── Admin.java
+│   ├── Borrower.java
+│   ├── Faculty.java
+│   └── Student.java
+├── services/
+│   ├── AuthPage.java
+│   ├── LogIn.java
+│   ├── SignIn.java
+│   └── BorrowingService.java
+├── databases/
+│   ├── Users.json
+│   ├── Admin.json
+│   ├── Faculty.json
+│   └── Students.json
+├── equipments/
+│   ├── Equipment.java
+│   ├── Laptop.java
+│   ├── Projector.java
+│   ├── Camera.java
+│   ├── Speaker.java
+│   ├── Mouse.java
+│   ├── Keyboard.java
+│   ├── HDMI.java
+│   ├── VGA.java
+│   ├── ExtensionCord.java
+│   ├── PhoneCharger.java
+│   └── LaptopCharger.java
+└── Main.java
+```
 
 
 # Entities
