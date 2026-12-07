@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20.0" styleClass="page-body" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.EquipmentController">
+    <padding><Insets bottom="30.0" left="36.0" right="36.0" top="32.0" /></padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="16.0">
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label styleClass="page-title" text="Equipment" />
+                        <Label styleClass="page-subtitle" text="View and manage all school equipment in one place." />
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#addEquipment" styleClass="primary-button" text="+   Add equipment" />
+            </children>
+        </HBox>
+        <VBox spacing="0.0" styleClass="table-card" VBox.vgrow="ALWAYS">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="table-toolbar">
+                    <children>
+                        <Label fx:id="allEquipmentTab" onMouseClicked="#showAll" styleClass="tab-selected" text="All equipment" />
+                        <Label fx:id="availableTab" onMouseClicked="#showAvailable" styleClass="tab-label" text="Available" />
+                        <Label fx:id="outOfStockTab" onMouseClicked="#showOutOfStock" styleClass="tab-label" text="Out of stock" />
+                        <Label fx:id="equipmentSummary" styleClass="toolbar-summary" HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+                <HBox spacing="12.0" styleClass="filter-row">
+                    <children>
+                        <TextField fx:id="searchField" promptText="⌕   Search equipment name or ID" styleClass="search-field" HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="categoryFilter" prefWidth="210.0" promptText="All categories" styleClass="filter-combo" />
+                        <ComboBox fx:id="statusFilter" prefWidth="190.0" promptText="All statuses" styleClass="filter-combo" />
+                    </children>
+                </HBox>
+                <TableView fx:id="equipmentTable" layoutX="58.0" styleClass="data-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="equipmentName" prefWidth="220.0" text="Equipment" />
+                        <TableColumn fx:id="equipmentCategory" prefWidth="130.0" text="Category" />
+                        <TableColumn fx:id="equipmentTotal" prefWidth="90.0" text="Quantity" />
+                        <TableColumn fx:id="equipmentAvailable" prefWidth="100.0" text="Available" />
+                        <TableColumn fx:id="equipmentOnLoan" prefWidth="90.0" text="On loan" />
+                        <TableColumn fx:id="equipmentStatus" prefWidth="130.0" text="Status" />
+                        <TableColumn fx:id="equipmentAction" prefWidth="120.0" text="Action" />
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_LEFT" styleClass="table-footer-row">
+                    <children>
+                        <Label fx:id="equipmentFooter" styleClass="table-footer" text="Showing equipment" HBox.hgrow="ALWAYS" />
+                        <Label styleClass="table-footer" text="Quantity = available + on loan" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>

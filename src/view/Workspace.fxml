@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="workspace" xmlns="http://javafx.com/javafx/11.0.2"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.WorkspaceController">
+    <left>
+        <VBox prefWidth="232.0" minWidth="210.0" styleClass="sidebar">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="sidebar-brand">
+                    <children>
+                        <Label fx:id="brandIcon" styleClass="brand-icon"/>
+                        <Label text="EquipDesk" styleClass="brand-wordmark"/>
+                    </children>
+                </HBox>
+                <Label text="WORKSPACE" styleClass="sidebar-caption"/>
+                <VBox spacing="5.0" styleClass="navigation">
+                    <children>
+                        <Button fx:id="overviewButton" text="Overview" onAction="#showDashboard"
+                                maxWidth="Infinity" styleClass="nav-button"/>
+                        <Button fx:id="equipmentButton" text="Equipment" onAction="#showEquipment"
+                                maxWidth="Infinity" styleClass="nav-button"/>
+                        <Button fx:id="borrowingButton" text="Borrowing" onAction="#showBorrowing"
+                                maxWidth="Infinity" styleClass="nav-button"/>
+                        <Button fx:id="borrowersButton" text="Borrowers" onAction="#showBorrowers"
+                                maxWidth="Infinity" styleClass="nav-button"/>
+                        <Button fx:id="historyButton" text="History" onAction="#showHistory"
+                                maxWidth="Infinity" styleClass="nav-button"/>
+                    </children>
+                </VBox>
+                <VBox spacing="5.0" VBox.vgrow="ALWAYS"/>
+                <VBox styleClass="school-card">
+                    <children>
+                        <Label text="Sta. Maria College" styleClass="school-name"/>
+                        <Label fx:id="schoolTagline" text="Equipment administrator" styleClass="school-tagline"/>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="topbar">
+            <padding>
+                <Insets left="36.0" right="34.0"/>
+            </padding>
+            <children>
+                <Label text="Sta. Maria College" styleClass="topbar-school"/>
+                <Label text="/" styleClass="topbar-separator"/>
+                <Label text="Equipment management" styleClass="topbar-subtitle"/>
+                <HBox alignment="CENTER_RIGHT" spacing="12.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Button fx:id="themeToggleButton" onAction="#toggleTheme" styleClass="theme-toggle-button"/>
+                        <MenuButton fx:id="accountMenu" text="" styleClass="account-menu">
+                            <graphic>
+                                <VBox spacing="3.0">
+                                    <children>
+                                        <Label fx:id="accountName" text="School admin" styleClass="account-name"/>
+                                        <Label fx:id="accountCaption" text="Staff workspace" styleClass="account-caption"/>
+                                    </children>
+                                </VBox>
+                            </graphic>
+                            <items>
+                                <MenuItem text="Log out" onAction="#logout"/>
+                            </items>
+                        </MenuButton>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="pageHost" styleClass="page-host"/>
+    </center>
+</BorderPane>

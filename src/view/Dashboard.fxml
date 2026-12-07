@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page-body" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.2"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController">
+    <padding><Insets top="32.0" right="36.0" bottom="30.0" left="36.0"/></padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="16.0">
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label text="Overview" styleClass="page-title"/>
+                        <Label fx:id="pageSubtitle" text="Keep school equipment moving, without losing track." styleClass="page-subtitle"/>
+                    </children>
+                </VBox>
+                <HBox alignment="CENTER_RIGHT" spacing="12.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="currentDate" styleClass="date-pill"/>
+                        <Button fx:id="newBorrowingButton" text="+   New borrowing" onAction="#newBorrowing" styleClass="primary-button"/>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+        <GridPane hgap="16.0" vgap="16.0">
+            <children>
+                <VBox GridPane.columnIndex="0" styleClass="stat-card">
+                    <children>
+                        <Label text="Total equipment" styleClass="stat-label"/>
+                        <Label fx:id="totalEquipment" text="0" styleClass="stat-value"/>
+                        <Label text="In the school inventory" styleClass="stat-caption"/>
+                    </children>
+                </VBox>
+                <VBox GridPane.columnIndex="1" styleClass="stat-card">
+                    <children>
+                        <Label text="Available" styleClass="stat-label"/>
+                        <Label fx:id="availableEquipment" text="0" styleClass="stat-value"/>
+                        <Label text="Ready to borrow" styleClass="stat-caption-success"/>
+                    </children>
+                </VBox>
+                <VBox GridPane.columnIndex="2" styleClass="stat-card">
+                    <children>
+                        <Label text="Currently borrowed" styleClass="stat-label"/>
+                        <Label fx:id="activeLoans" text="0" styleClass="stat-value"/>
+                        <Label text="Active equipment loans" styleClass="stat-caption-blue"/>
+                    </children>
+                </VBox>
+                <VBox GridPane.columnIndex="3" styleClass="stat-card">
+                    <children>
+                        <Label text="Overdue" styleClass="stat-label"/>
+                        <Label fx:id="overdueLoans" text="0" styleClass="stat-value"/>
+                        <Label text="Needs your attention" styleClass="stat-caption-alert"/>
+                    </children>
+                </VBox>
+            </children>
+            <columnConstraints>
+                <javafx.scene.layout.ColumnConstraints percentWidth="25.0" hgrow="ALWAYS"/>
+                <javafx.scene.layout.ColumnConstraints percentWidth="25.0" hgrow="ALWAYS"/>
+                <javafx.scene.layout.ColumnConstraints percentWidth="25.0" hgrow="ALWAYS"/>
+                <javafx.scene.layout.ColumnConstraints percentWidth="25.0" hgrow="ALWAYS"/>
+            </columnConstraints>
+        </GridPane>
+        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox spacing="14.0" HBox.hgrow="ALWAYS" styleClass="panel">
+                    <padding><Insets top="20.0" right="22.0" bottom="16.0" left="22.0"/></padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <VBox spacing="4.0">
+                                    <children>
+                                        <Label text="Borrowing activity" styleClass="panel-title"/>
+                                        <Label text="Track equipment that's out with students and staff." styleClass="panel-subtitle"/>
+                                    </children>
+                                </VBox>
+                                <Button text="View all" onAction="#viewBorrowing" styleClass="text-button"
+                                        HBox.hgrow="ALWAYS"/>
+                            </children>
+                        </HBox>
+                        <TableView fx:id="activityTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                            <columns>
+                                <TableColumn fx:id="activityEquipment" text="Equipment" prefWidth="180.0"/>
+                                <TableColumn fx:id="activityBorrower" text="Borrower" prefWidth="150.0"/>
+                                <TableColumn fx:id="activityDue" text="Due date" prefWidth="95.0"/>
+                                <TableColumn fx:id="activityStatus" text="Status" prefWidth="100.0"/>
+                            </columns>
+                        </TableView>
+                        <Label fx:id="activityFooter" text="Recent active loans" styleClass="table-footer"/>
+                    </children>
+                </VBox>
+                <VBox prefWidth="340.0" spacing="14.0" styleClass="panel">
+                    <padding><Insets top="20.0" right="22.0" bottom="18.0" left="22.0"/></padding>
+                    <children>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label text="Equipment availability" styleClass="panel-title"/>
+                                <Label text="Available items by category" styleClass="panel-subtitle"/>
+                            </children>
+                        </VBox>
+                        <VBox fx:id="availabilityRows" spacing="15.0" VBox.vgrow="ALWAYS"/>
+                        <Label fx:id="availabilityFooter" styleClass="table-footer"/>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="notice-banner">
+            <padding><Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/></padding>
+            <children>
+                <Label text="ⓘ" styleClass="notice-icon"/>
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="noticeTitle" text="Stay on top of equipment returns" styleClass="notice-title"/>
+                        <Label fx:id="noticeMessage" text="Review active loans and follow up on items coming due."
+                               styleClass="notice-copy"/>
+                    </children>
+                </VBox>
+                <Button text="Review borrowing   →" onAction="#viewBorrowing" styleClass="text-button"/>
+            </children>
+        </HBox>
+    </children>
+</VBox>

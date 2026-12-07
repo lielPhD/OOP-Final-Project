@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox styleClass="screen" xmlns="http://javafx.com/javafx/11.0.2"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController">
+    <children>
+        <VBox prefWidth="340.0" minWidth="300.0" spacing="0.0" styleClass="brand-panel">
+            <padding>
+                <Insets top="33.0" right="34.0" bottom="27.0" left="34.0"/>
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="7.0">
+                    <children>
+                        <Label text="E" minWidth="23.0" minHeight="23.0" alignment="CENTER"
+                               styleClass="brand-mark"/>
+                        <Label text="EquipDesk" styleClass="brand-name"/>
+                    </children>
+                </HBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <VBox spacing="15.0">
+                    <children>
+                        <Label text="SCHOOL EQUIPMENT, SIMPLIFIED" styleClass="eyebrow"/>
+                        <Label text="Borrow better.&#10;Stay organized." styleClass="headline"/>
+                        <Label text="One place to manage equipment, keep track of loans, and make every return easier."
+                               wrapText="true" styleClass="description"/>
+                        <VBox spacing="15.0">
+                            <children>
+                                <HBox alignment="TOP_LEFT" spacing="11.0" styleClass="benefit">
+                                    <children>
+                                        <Label text="01" styleClass="benefit-number"/>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label text="Find the right equipment" styleClass="benefit-title"/>
+                                                <Label text="See what's available before you borrow." wrapText="true" styleClass="benefit-detail"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                <HBox alignment="TOP_LEFT" spacing="11.0" styleClass="benefit">
+                                    <children>
+                                        <Label text="02" styleClass="benefit-number"/>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label text="Know what's out on loan" styleClass="benefit-title"/>
+                                                <Label text="Keep borrowers and due dates in view." wrapText="true" styleClass="benefit-detail"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                <HBox alignment="TOP_LEFT" spacing="11.0" styleClass="benefit">
+                                    <children>
+                                        <Label text="03" styleClass="benefit-number"/>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label text="Keep a clear history" styleClass="benefit-title"/>
+                                                <Label text="Every loan and return, in one place." wrapText="true" styleClass="benefit-detail"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <VBox spacing="4.0">
+                    <children>
+                        <Label text="Sta. Maria College" styleClass="school-name"/>
+                        <Label text="Equipment borrowing system" styleClass="school-tagline"/>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <StackPane HBox.hgrow="ALWAYS" styleClass="form-panel">
+            <padding>
+                <Insets top="36.0" right="54.0" bottom="32.0" left="54.0"/>
+            </padding>
+            <children>
+                <VBox fx:id="loginForm" maxWidth="430.0" spacing="13.0" alignment="CENTER_LEFT">
+                    <children>
+                        <VBox spacing="7.0" styleClass="form-heading">
+                            <children>
+                                <Label text="WELCOME BACK" styleClass="eyebrow"/>
+                                <Label text="Log in to EquipDesk" styleClass="form-title"/>
+                                <Label text="Access your school's equipment workspace." styleClass="form-subtitle"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="School email" styleClass="field-label"/>
+                                <TextField fx:id="loginEmail" promptText="Enter your school email" styleClass="input"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Password" styleClass="field-label"/>
+                                <HBox alignment="CENTER_LEFT" spacing="9.0" styleClass="password-row">
+                                    <children>
+                                        <StackPane HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <PasswordField fx:id="loginPassword" promptText="Enter your password" styleClass="password-input"/>
+                                                <TextField fx:id="loginVisiblePassword" promptText="Enter your password"
+                                                           visible="false" managed="false" styleClass="password-input"/>
+                                            </children>
+                                        </StackPane>
+                                        <Button text="Show" onAction="#toggleLoginPassword" styleClass="link-button"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <children>
+                                <CheckBox text="Remember me" styleClass="remember-check"/>
+                            </children>
+                        </HBox>
+                        <Button text="Log in" maxWidth="Infinity" onAction="#submitLogin" styleClass="primary-button"/>
+                        <Label fx:id="loginFeedback" wrapText="true" styleClass="feedback"/>
+                        <HBox alignment="CENTER" spacing="4.0">
+                            <children>
+                                <Label text="Don't have an account?" styleClass="form-subtitle"/>
+                                <Button text="Sign up" onAction="#showSignup" styleClass="link-button"/>
+                            </children>
+                        </HBox>
+                        <Label text="Need help? Contact your school administrator."
+                               maxWidth="Infinity" alignment="CENTER" styleClass="help-text"/>
+                    </children>
+                </VBox>
+
+                <ScrollPane fx:id="signupScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+                            visible="false" managed="false" styleClass="signup-scroll">
+                    <content>
+                        <VBox fx:id="signupForm" maxWidth="430.0" spacing="13.0" alignment="CENTER_LEFT">
+                            <children>
+                        <VBox spacing="7.0" styleClass="form-heading">
+                            <children>
+                                <Label text="GET STARTED" styleClass="eyebrow"/>
+                                <Label text="Create your EquipDesk account" styleClass="form-title"/>
+                                <Label text="Sign up to borrow and manage school equipment." styleClass="form-subtitle"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Full name" styleClass="field-label"/>
+                                <TextField fx:id="signupName" promptText="Enter your full name" styleClass="input"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="School email" styleClass="field-label"/>
+                                <TextField fx:id="signupEmail" promptText="Enter your school email" styleClass="input"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Account type" styleClass="field-label"/>
+                                <ComboBox fx:id="accountType" maxWidth="Infinity" onAction="#updateAccountFields"
+                                          styleClass="input"/>
+                            </children>
+                        </VBox>
+                        <VBox fx:id="studentDetails" spacing="13.0">
+                            <children>
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="Student number" styleClass="field-label"/>
+                                        <TextField fx:id="studentNumber" promptText="Enter your student number" styleClass="input"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="Program" styleClass="field-label"/>
+                                        <TextField fx:id="studentProgram" promptText="Enter your program" styleClass="input"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="Year level" styleClass="field-label"/>
+                                        <TextField fx:id="studentYear" promptText="Enter your year level" styleClass="input"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                        <VBox fx:id="facultyDetails" spacing="13.0" visible="false" managed="false">
+                            <children>
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="Faculty ID" styleClass="field-label"/>
+                                        <TextField fx:id="facultyStaffId" promptText="Enter your faculty ID" styleClass="input"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="Department" styleClass="field-label"/>
+                                        <TextField fx:id="facultyDepartment" promptText="Enter your department" styleClass="input"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="College" styleClass="field-label"/>
+                                        <TextField fx:id="facultyCollege" promptText="Enter your college" styleClass="input"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Password" styleClass="field-label"/>
+                                <HBox alignment="CENTER_LEFT" spacing="9.0" styleClass="password-row">
+                                    <children>
+                                        <StackPane HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <PasswordField fx:id="signupPassword" promptText="Create a password" styleClass="password-input"/>
+                                                <TextField fx:id="signupVisiblePassword" promptText="Create a password"
+                                                           visible="false" managed="false" styleClass="password-input"/>
+                                            </children>
+                                        </StackPane>
+                                        <Button text="Show" onAction="#toggleSignupPassword" styleClass="link-button"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="Confirm password" styleClass="field-label"/>
+                                <HBox alignment="CENTER_LEFT" spacing="9.0" styleClass="password-row">
+                                    <children>
+                                        <StackPane HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <PasswordField fx:id="confirmPassword" promptText="Re-enter your password" styleClass="password-input"/>
+                                                <TextField fx:id="confirmVisiblePassword" promptText="Re-enter your password"
+                                                           visible="false" managed="false" styleClass="password-input"/>
+                                            </children>
+                                        </StackPane>
+                                        <Button text="Show" onAction="#toggleConfirmPassword" styleClass="link-button"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <Button text="Create account" maxWidth="Infinity" onAction="#submitSignup" styleClass="primary-button"/>
+                        <Label fx:id="signupFeedback" wrapText="true" styleClass="feedback"/>
+                        <HBox alignment="CENTER" spacing="4.0">
+                            <children>
+                                <Label text="Already have an account?" styleClass="form-subtitle"/>
+                                <Button text="Log in" onAction="#showLogin" styleClass="link-button"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                    </content>
+                </ScrollPane>
+            </children>
+        </StackPane>
+    </children>
+</HBox>

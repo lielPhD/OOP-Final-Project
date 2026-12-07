@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page-body" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.2"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BorrowingController">
+    <padding><Insets top="32.0" right="36.0" bottom="30.0" left="36.0"/></padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="16.0">
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label fx:id="pageTitle" text="Borrowing" styleClass="page-title"/>
+                        <Label fx:id="pageSubtitle" text="See who has school equipment and when it's due back."
+                               styleClass="page-subtitle"/>
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="newBorrowingButton" text="+   New borrowing" onAction="#newBorrowing" styleClass="primary-button"/>
+            </children>
+        </HBox>
+        <VBox spacing="0.0" VBox.vgrow="ALWAYS" styleClass="table-card">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="table-toolbar">
+                    <children>
+                        <Label fx:id="currentTab" text="Current loans" onMouseClicked="#showCurrent"
+                               styleClass="tab-selected"/>
+                        <Label fx:id="dueTodayTab" text="Due today" onMouseClicked="#showDueToday"
+                               styleClass="tab-label"/>
+                        <Label fx:id="overdueTab" text="Overdue" onMouseClicked="#showOverdue"
+                               styleClass="tab-label"/>
+                        <Label fx:id="borrowingSummary" styleClass="toolbar-summary" HBox.hgrow="ALWAYS"/>
+                    </children>
+                </HBox>
+                <HBox spacing="12.0" styleClass="filter-row">
+                    <children>
+                        <TextField fx:id="searchField" promptText="⌕   Search borrower, equipment or loan ID"
+                                   styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="borrowerFilter" promptText="All borrowers" prefWidth="220.0"
+                                  styleClass="filter-combo"/>
+                        <ComboBox fx:id="statusFilter" promptText="All statuses" prefWidth="190.0"
+                                  styleClass="filter-combo"/>
+                    </children>
+                </HBox>
+                <TableView fx:id="borrowingTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="loanBorrower" text="Borrower" prefWidth="155.0"/>
+                        <TableColumn fx:id="loanEquipment" text="Equipment" prefWidth="175.0"/>
+                        <TableColumn fx:id="loanId" text="Loan ID" prefWidth="130.0"/>
+                        <TableColumn fx:id="loanBorrowed" text="Borrowed on" prefWidth="105.0"/>
+                        <TableColumn fx:id="loanDue" text="Due date" prefWidth="105.0"/>
+                        <TableColumn fx:id="loanStatus" text="Status" prefWidth="105.0"/>
+                        <TableColumn fx:id="loanAction" text="Action" prefWidth="130.0"/>
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_LEFT" styleClass="table-footer-row">
+                    <children>
+                        <Label fx:id="borrowingFooter" text="Showing current borrowing activity" styleClass="table-footer"
+                               HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="asOfDate" styleClass="table-footer"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>
