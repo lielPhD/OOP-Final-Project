@@ -1,4 +1,4 @@
-package repositories;
+package dbinterfaces;
 
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;

@@ -1,4 +1,4 @@
-package repositories;
+package dbinterfaces;
 
 import equipments.*;
 import java.io.IOException;

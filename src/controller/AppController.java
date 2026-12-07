@@ -223,4 +223,8 @@ public class AppController {
                              LocalDate borrowDate, LocalDate dueDate) {
         borrowingService.seedLoan(borrower.getId(), equipment.getId(), purpose, borrowDate, dueDate, null);
     }
+
+    private void seedWorkspaceFromJSON() {
+
+    }
 }

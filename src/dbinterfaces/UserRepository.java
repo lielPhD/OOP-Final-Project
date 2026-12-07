@@ -1,4 +1,4 @@
-package repositories;
+package dbinterfaces;
 
 import users.Admin;
 import users.Faculty;
