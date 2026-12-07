@@ -2,7 +2,7 @@ package equipments;
 
 public abstract class Equipment {
     public enum Status { AVAILABLE, BORROWED }
-    public enum Condition { GOOD, FAIR, DAMAGED }
+    public enum Condition { WORKING, DAMAGED }
 
     private String id;
     private String name;
@@ -12,6 +12,8 @@ public abstract class Equipment {
     private Status status;
     private Condition condition;
     private int accessLevel;
+
+    public Equipment() {}
 
     public Equipment(String id, String name, int availableCount, int totalCount, String brand,
                      Status status, Condition condition, int accessLevel) {

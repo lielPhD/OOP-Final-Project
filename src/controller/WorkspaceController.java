@@ -148,8 +148,13 @@ public class WorkspaceController {
 
     @FXML
     private void logout() {
-        appController.logout();
-        logoutAction.run();
+        try {
+            appController.logout();
+            logoutAction.run();
+        } catch (IOException exception) {
+            WorkspaceDialogs.error(accountMenu, "Could not save application data before logging out: "
+                    + exception.getMessage());
+        }
     }
 
     private void navigate(String resource, Supplier<Object> controller, Button activeButton) {

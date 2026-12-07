@@ -1,0 +1,11 @@
+[ {
+  "id" : "PRJ-001",
+  "name" : "Epson EB-X06",
+  "availableCount" : 2,
+  "totalCount" : 2,
+  "brand" : "Epson",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 2,
+  "connection" : "HDMI"
+} ]

@@ -1,0 +1,17 @@
+[ {
+  "reportId" : "R-13a9e2a6-a015-41d0-a7d9-9ec74dc40491",
+  "borrowerId" : "FAC-2",
+  "equipmentId" : "CAM-001",
+  "purpose" : "asdf asdf asdf",
+  "borrowDate" : "2026-12-08",
+  "dueDate" : "2026-12-15",
+  "returnDate" : "2026-12-08"
+}, {
+  "reportId" : "R-405d2aa0-8ea2-4be7-aaa4-699cfa8acec4",
+  "borrowerId" : "FAC-2",
+  "equipmentId" : "CAM-001",
+  "purpose" : "asdf asdf asdf asdf",
+  "borrowDate" : "2026-12-08",
+  "dueDate" : "2026-12-15",
+  "returnDate" : "2026-12-08"
+} ]

@@ -5,11 +5,17 @@ import dbinterfaces.ReportRepository;
 import dbinterfaces.UserRepository;
 import equipments.Equipment;
 import equipments.Camera;
+import equipments.ExtensionCord;
 import equipments.HDMI;
 import equipments.Keyboard;
 import equipments.Laptop;
+import equipments.LaptopCharger;
+import equipments.Mouse;
+import equipments.PhoneCharger;
 import equipments.Projector;
 import equipments.Speaker;
+import equipments.VGA;
+import javafx.fxml.FXMLLoader;
 import reports.Report;
 import services.BorrowingService;
 import services.LogIn;
@@ -42,12 +48,12 @@ public class AppController {
     private final ReportRepository reportRepository = new ReportRepository();
 
     public AppController() throws IOException {
-        users.add(new Admin("ADM-1", "sysadmin", "admin@school.edu", "admin123"));
+//        users.add(new Admin("ADM-1", "sysadmin", "admin@school.edu", "admin123"));
+        seedWorkspaceFromJSON();
         logIn = new LogIn(users);
         signIn = new SignIn(users);
         borrowingService = new BorrowingService(users, equipments, reports);
-        seedWorkspace();
-        seedWorkspaceFromJSON();
+//        seedWorkspace();
     }
 
     public User authenticate(String email, String password) {
@@ -56,39 +62,49 @@ public class AppController {
     }
 
     public Student registerStudent(String username, String email, String password,
-                                   String studentNumber, String program, int yearLevel) {
-        return signIn.registerStudent(nextUserId("STU"), username, email, password,
+                                   String studentNumber, String program, int yearLevel) throws IOException {
+        Student student = signIn.registerStudent(nextUserId("STU"), username, email, password,
                 studentNumber, program, yearLevel);
+        saveState();
+        return student;
     }
 
     public Faculty registerFaculty(String username, String email, String password,
-                                   String staffId, String department, String college) {
-        return signIn.registerFaculty(nextUserId("FAC"), username, email, password,
+                                   String staffId, String department, String college) throws IOException {
+        Faculty faculty = signIn.registerFaculty(nextUserId("FAC"), username, email, password,
                 staffId, department, college);
+        saveState();
+        return faculty;
     }
 
-    public Report borrow(String equipmentId, String purpose) {
+    public Report borrow(String equipmentId, String purpose) throws IOException {
         if (!(currentUser instanceof Borrower)) {
             throw new IllegalStateException("Only students and faculty members can borrow equipment.");
         }
-        return borrowingService.borrow(currentUser.getId(), equipmentId, purpose);
+        Report report = borrowingService.borrow(currentUser.getId(), equipmentId, purpose);
+        saveState();
+        return report;
     }
 
-    public Report requestEquipment(String borrowerId, String equipmentId, String purpose) {
+    public Report requestEquipment(String borrowerId, String equipmentId, String purpose) throws IOException {
         if (!(currentUser instanceof Borrower)) {
             throw new IllegalStateException("Administrators cannot borrow equipment.");
         }
         if (!currentUser.getId().equals(borrowerId)) {
             throw new IllegalStateException("You can only borrow equipment for your own account.");
         }
-        return borrowingService.borrow(borrowerId, equipmentId, purpose);
+        Report report = borrowingService.borrow(borrowerId, equipmentId, purpose);
+        saveState();
+        return report;
     }
 
-    public Report issue(String reportId, LocalDate borrowDate, LocalDate dueDate) {
-        return borrowingService.issue(currentUser, reportId, borrowDate, dueDate);
+    public Report issue(String reportId, LocalDate borrowDate, LocalDate dueDate) throws IOException {
+        Report report = borrowingService.issue(currentUser, reportId, borrowDate, dueDate);
+        saveState();
+        return report;
     }
 
-    public boolean returnEquipment(String reportId) {
+    public boolean returnEquipment(String reportId) throws IOException {
         Report report = reports.stream()
                 .filter(item -> item.getReportId().equals(reportId))
                 .findFirst()
@@ -99,27 +115,41 @@ public class AppController {
         if (!currentUser.getId().equals(report.getBorrowerId())) {
             throw new IllegalStateException("You can only return your own loans.");
         }
-        return borrowingService.returnEquipment(reportId);
+        boolean returned = borrowingService.returnEquipment(reportId);
+        if (returned) {
+            saveState();
+        }
+        return returned;
     }
 
-    public void addEquipment(Equipment equipment) {
+    public void addEquipment(Equipment equipment) throws IOException {
         requireAdmin();
         borrowingService.addEquipment(equipment);
+        saveState();
     }
 
-    public void addEquipment(Equipment equipment, String facultyId) {
+    public void addEquipment(Equipment equipment, String facultyId) throws IOException {
         requireEquipmentManager(facultyId);
         borrowingService.addEquipment(equipment);
+        saveState();
     }
 
-    public boolean removeEquipment(String equipmentId) {
+    public boolean removeEquipment(String equipmentId) throws IOException {
         requireAdmin();
-        return borrowingService.removeEquipment(equipmentId);
+        boolean removed = borrowingService.removeEquipment(equipmentId);
+        if (removed) {
+            saveState();
+        }
+        return removed;
     }
 
-    public boolean removeEquipment(String equipmentId, String facultyId) {
+    public boolean removeEquipment(String equipmentId, String facultyId) throws IOException {
         requireEquipmentManager(facultyId);
-        return borrowingService.removeEquipment(equipmentId);
+        boolean removed = borrowingService.removeEquipment(equipmentId);
+        if (removed) {
+            saveState();
+        }
+        return removed;
     }
 
     public boolean verifyFacultyId(String facultyId) {
@@ -139,7 +169,8 @@ public class AppController {
         return currentUser;
     }
 
-    public void logout() {
+    public void logout() throws IOException {
+        saveState();
         currentUser = null;
     }
 
@@ -182,6 +213,7 @@ public class AppController {
         throw new IllegalStateException("Only an administrator and faculty members can add or remove equipment.");
     }
 
+    // pwede na ito tanggalin
     private void seedWorkspace() {
         Student oliver = new Student("STU-1001", "Oliver Chen", "oliver.chen@westfield.example",
                 "demoPass123", 100, "STU-1001", "Grade 10", 10);
@@ -202,18 +234,18 @@ public class AppController {
         users.addAll(List.of(oliver, amelia, noah, emma, liam, sophia, sarah, james));
 
         Equipment laptop = new Laptop("LAP-024", "Dell Latitude 5420", 5, 6, "Dell",
-                Equipment.Status.AVAILABLE, Equipment.Condition.GOOD, Laptop.OperatingSystem.WINDOWS);
+                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Laptop.OperatingSystem.WINDOWS);
         Equipment camera = new Camera("CAM-012", "Canon EOS 2000D", 3, 3, "Canon",
-                Equipment.Status.AVAILABLE, Equipment.Condition.GOOD, Camera.Type.DSLR);
+                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Camera.Type.DSLR);
         Equipment projector = new Projector("PRJ-008", "Epson EB-X49", 2, 2, "Epson",
-                Equipment.Status.AVAILABLE, Equipment.Condition.GOOD, Projector.Connection.HDMI);
+                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Projector.Connection.HDMI);
         Equipment speaker = new Speaker("AUD-006", "JBL portable speaker", 4, 4, "JBL",
-                Equipment.Status.AVAILABLE, Equipment.Condition.GOOD, Speaker.PowerType.BATTERY);
+                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Speaker.PowerType.BATTERY);
         Equipment keyboard = new Keyboard("KBD-004", "Wireless keyboard", 2, 2, "Logitech",
-                Equipment.Status.AVAILABLE, Equipment.Condition.GOOD, Keyboard.Connection.WIRED,
+                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Keyboard.Connection.WIRED,
                 Keyboard.Type.MEMBRANE);
         Equipment cables = new HDMI("HDMI-010", "HDMI cable 2m", 5, 5, "Belkin",
-                Equipment.Status.AVAILABLE, Equipment.Condition.GOOD, HDMI.Version.V2_0, 2.0);
+                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, HDMI.Version.V2_0, 2.0);
         equipments.addAll(List.of(laptop, camera, projector, speaker, keyboard, cables));
 
         addSeedLoan(oliver, camera, "Class presentation", LocalDate.now().minusDays(7), LocalDate.now().minusDays(2));
@@ -251,5 +283,53 @@ public class AppController {
         equipments.addAll(equipmentRepository.loadVGAs());
 
         reports.addAll(reportRepository.findAll());
+    }
+
+    private void saveState() throws IOException {
+        saveUsers();
+        saveEquipments();
+        saveReports();
+    }
+
+    private void saveUsers() throws IOException {
+        userRepository.saveAdmins(usersOf(Admin.class));
+        userRepository.saveFaculties(usersOf(Faculty.class));
+        userRepository.saveStudents(usersOf(Student.class));
+    }
+
+    private void saveEquipments() throws IOException {
+        saveState(equipmentRepository);
+    }
+
+    private void saveState(EquipmentRepository repository) throws IOException {
+        repository.saveCameras(equipmentsOf(Camera.class));
+        repository.saveExtensionCords(equipmentsOf(ExtensionCord.class));
+        repository.saveHDMIs(equipmentsOf(HDMI.class));
+        repository.saveKeyboards(equipmentsOf(Keyboard.class));
+        repository.saveLaptops(equipmentsOf(Laptop.class));
+        repository.saveLaptopChargers(equipmentsOf(LaptopCharger.class));
+        repository.saveMouse(equipmentsOf(Mouse.class));
+        repository.savePhoneChargers(equipmentsOf(PhoneCharger.class));
+        repository.saveProjectors(equipmentsOf(Projector.class));
+        repository.saveSpeakers(equipmentsOf(Speaker.class));
+        repository.saveVGAs(equipmentsOf(VGA.class));
+    }
+
+    private void saveReports() throws IOException {
+        reportRepository.saveAll(reports);
+    }
+
+    private <T extends User> List<T> usersOf(Class<T> type) {
+        return users.stream()
+                .filter(type::isInstance)
+                .map(type::cast)
+                .toList();
+    }
+
+    private <T extends Equipment> List<T> equipmentsOf(Class<T> type) {
+        return equipments.stream()
+                .filter(type::isInstance)
+                .map(type::cast)
+                .toList();
     }
 }

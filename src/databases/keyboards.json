@@ -1,0 +1,12 @@
+[ {
+  "id" : "KEY-001",
+  "name" : "Logitech K120",
+  "availableCount" : 4,
+  "totalCount" : 4,
+  "brand" : "Logitech",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 1,
+  "connection" : "WIRED",
+  "type" : "MEMBRANE"
+} ]

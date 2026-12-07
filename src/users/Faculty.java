@@ -7,6 +7,8 @@ public class Faculty extends Borrower {
     private String department;
     private String college;
 
+    public Faculty() {}
+
     public Faculty(String id, String username, String email, String password, int creditScore,
                    String staffId, String department, String college) {
         super(id, username, email, password, ACCESS_LEVEL, creditScore);

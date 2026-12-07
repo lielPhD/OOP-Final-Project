@@ -1,0 +1,11 @@
+[ {
+  "id" : "VGA-001",
+  "name" : "VGA Cable 1.5m",
+  "availableCount" : 0,
+  "totalCount" : 3,
+  "brand" : "Generic",
+  "status" : "BORROWED",
+  "condition" : "DAMAGED",
+  "accessLevel" : 1,
+  "lengthMeters" : 1.5
+} ]

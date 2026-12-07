@@ -1,0 +1,11 @@
+[ {
+  "id" : "LCH-001",
+  "name" : "Dell 65W Charger",
+  "availableCount" : 3,
+  "totalCount" : 3,
+  "brand" : "Dell",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 1,
+  "model" : "LA65NM190"
+} ]

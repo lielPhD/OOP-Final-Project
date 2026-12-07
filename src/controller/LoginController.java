@@ -142,6 +142,9 @@ public class LoginController {
                     false);
         } catch (IllegalArgumentException exception) {
             showFeedback(signupFeedback, exception.getMessage(), true);
+        } catch (IOException exception) {
+            showFeedback(signupFeedback, "Account was created but could not be saved: "
+                    + exception.getMessage(), true);
         }
     }
 

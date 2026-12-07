@@ -1,0 +1,12 @@
+[ {
+  "id" : "HDMI-001",
+  "name" : "HDMI Cable 1.5m",
+  "availableCount" : 6,
+  "totalCount" : 6,
+  "brand" : "Belkin",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 1,
+  "version" : "V2_0",
+  "lengthMeters" : 1.5
+} ]

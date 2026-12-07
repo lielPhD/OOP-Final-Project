@@ -2,9 +2,36 @@ package dbinterfaces;
 
 import equipments.*;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class EquipmentRepository extends JsonRepository {
+    private final List<Camera> cameras;
+    private final List<ExtensionCord> extensionCords;
+    private final List<HDMI> hdmis;
+    private final List<Keyboard> keyboards;
+    private final List<Laptop> laptops;
+    private final List<LaptopCharger> laptopChargers;
+    private final List<Mouse> mouse;
+    private final List<PhoneCharger> phoneChargers;
+    private final List<Projector> projectors;
+    private final List<Speaker> speakers;
+    private final List<VGA> vgas;
+
+    public EquipmentRepository() throws IOException {
+        this.cameras = load("cameras.json", Camera.class);
+        this.extensionCords = load("extension_cords.json", ExtensionCord.class);
+        this.hdmis = load("hdmis.json", HDMI.class);
+        this.keyboards = load("keyboards.json", Keyboard.class);
+        this.laptops = load("laptops.json", Laptop.class);
+        this.laptopChargers = load("laptop_chargers.json", LaptopCharger.class);
+        this.mouse = load("mouse.json", Mouse.class);
+        this.phoneChargers = load("phone_chargers.json", PhoneCharger.class);
+        this.projectors = load("projectors.json", Projector.class);
+        this.speakers = load("speakers.json", Speaker.class);
+        this.vgas = load("vgas.json", VGA.class);
+    }
+
 
     // ---------- load ----------
     public List<Camera> loadCameras() throws IOException { return load("cameras.json", Camera.class); }
@@ -31,4 +58,16 @@ public class EquipmentRepository extends JsonRepository {
     public void saveProjectors(List<Projector> items) throws IOException { save("projectors.json", items); }
     public void saveSpeakers(List<Speaker> items) throws IOException { save("speakers.json", items); }
     public void saveVGAs(List<VGA> items) throws IOException { save("vgas.json", items); }
+
+    public void saveCameras() throws IOException { save("cameras.json", cameras); }
+    public void saveExtensionCords() throws IOException { save("extension_cords.json", extensionCords); }
+    public void saveHDMIs() throws IOException { save("hdmis.json", hdmis); }
+    public void saveKeyboards() throws IOException { save("keyboards.json", keyboards); }
+    public void saveLaptops() throws IOException { save("laptops.json", laptops); }
+    public void saveLaptopChargers() throws IOException { save("laptop_chargers.json", laptopChargers); }
+    public void saveMouse() throws IOException { save("mouse.json", mouse); }
+    public void savePhoneChargers() throws IOException { save("phone_chargers.json", phoneChargers); }
+    public void saveProjectors() throws IOException { save("projectors.json", projectors); }
+    public void saveSpeakers() throws IOException { save("speakers.json", speakers); }
+    public void saveVGAs() throws IOException { save("vgas.json", vgas); }
 }

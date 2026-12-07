@@ -5,6 +5,8 @@ public class PhoneCharger extends Equipment {
 
     private PortType portType;
 
+    public PhoneCharger() {}
+
     public PhoneCharger(String id, String name, int availableCount, int totalCount, String brand,
                         Status status, Condition condition, PortType portType) {
         super(id, name, availableCount, totalCount, brand, status, condition, 3);

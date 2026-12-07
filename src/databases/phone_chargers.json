@@ -1,0 +1,11 @@
+[ {
+  "id" : "PCH-001",
+  "name" : "Type-C 20W Charger",
+  "availableCount" : 4,
+  "totalCount" : 4,
+  "brand" : "Anker",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 1,
+  "portType" : "TYPE_C"
+} ]

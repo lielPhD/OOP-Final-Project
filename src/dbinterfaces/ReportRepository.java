@@ -67,6 +67,7 @@ public class ReportRepository extends JsonRepository {
 
     // call after changing an existing report (e.g. setReturnDate)
     public void saveAll() throws IOException { save(FILE, reports); }
+    public void saveAll(List<Report> items) throws IOException { save(FILE, items); }
 
     // generates the next id: RPT-0001, RPT-0002, ...
     public String nextId() {

@@ -1,0 +1,11 @@
+[ {
+  "id" : "SPK-001",
+  "name" : "JBL Go 3",
+  "availableCount" : 2,
+  "totalCount" : 2,
+  "brand" : "JBL",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 1,
+  "powerType" : "BATTERY"
+} ]

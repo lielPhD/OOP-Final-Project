@@ -1,0 +1,7 @@
+[ {
+  "id" : "ADM-1",
+  "username" : "sysadmin",
+  "email" : "admin",
+  "password" : "asdf",
+  "accessLevel" : 0
+} ]

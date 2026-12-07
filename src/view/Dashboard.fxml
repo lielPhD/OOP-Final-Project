@@ -35,14 +35,14 @@
             <children>
                 <VBox GridPane.columnIndex="0" styleClass="stat-card">
                     <children>
-                        <Label text="Total equipment" styleClass="stat-label"/>
+                        <Label text="Total items" styleClass="stat-label"/>
                         <Label fx:id="totalEquipment" text="0" styleClass="stat-value"/>
-                        <Label text="In the school inventory" styleClass="stat-caption"/>
+                        <Label text="Across all equipment types" styleClass="stat-caption"/>
                     </children>
                 </VBox>
                 <VBox GridPane.columnIndex="1" styleClass="stat-card">
                     <children>
-                        <Label text="Available" styleClass="stat-label"/>
+                        <Label text="Available items" styleClass="stat-label"/>
                         <Label fx:id="availableEquipment" text="0" styleClass="stat-value"/>
                         <Label text="Ready to borrow" styleClass="stat-caption-success"/>
                     </children>

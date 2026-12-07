@@ -1,0 +1,13 @@
+[ {
+  "id" : "EXT-001",
+  "name" : "5-Gang Extension Cord",
+  "availableCount" : 5,
+  "totalCount" : 5,
+  "brand" : "Omni",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 1,
+  "outletCount" : 5,
+  "maxWatts" : 2500,
+  "lengthMeters" : 3.0
+} ]

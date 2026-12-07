@@ -7,6 +7,8 @@ public class Student extends Borrower {
     private String program;
     private int yearLevel;
 
+    public Student() {}
+
     public Student(String id, String username, String email, String password, int creditScore,
                    String studentNumber, String program, int yearLevel) {
         super(id, username, email, password, ACCESS_LEVEL, creditScore);

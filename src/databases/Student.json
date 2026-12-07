@@ -1,0 +1,71 @@
+[ {
+  "id" : "STU-1001",
+  "username" : "Oliver Chen",
+  "email" : "oliver.chen@westfield.example",
+  "password" : "demoPass123",
+  "accessLevel" : 0,
+  "creditScore" : 100,
+  "studentNumber" : "STU-1001",
+  "program" : "BSCS",
+  "yearLevel" : 2
+}, {
+  "id" : "STU-1002",
+  "username" : "Amelia Davis",
+  "email" : "amelia.davis@westfield.example",
+  "password" : "demoPass123",
+  "accessLevel" : 0,
+  "creditScore" : 100,
+  "studentNumber" : "STU-1002",
+  "program" : "BSIT",
+  "yearLevel" : 3
+}, {
+  "id" : "STU-1003",
+  "username" : "Noah Johnson",
+  "email" : "noah.johnson@westfield.example",
+  "password" : "demoPass123",
+  "accessLevel" : 0,
+  "creditScore" : 100,
+  "studentNumber" : "STU-1003",
+  "program" : "BSIE",
+  "yearLevel" : 1
+}, {
+  "id" : "STU-1004",
+  "username" : "Emma Thompson",
+  "email" : "emma.thompson@westfield.example",
+  "password" : "demoPass123",
+  "accessLevel" : 0,
+  "creditScore" : 100,
+  "studentNumber" : "STU-1004",
+  "program" : "BSCpE",
+  "yearLevel" : 2
+}, {
+  "id" : "STU-1005",
+  "username" : "Liam Martinez",
+  "email" : "liam.martinez@westfield.example",
+  "password" : "demoPass123",
+  "accessLevel" : 0,
+  "creditScore" : 100,
+  "studentNumber" : "STU-1005",
+  "program" : "BSIT",
+  "yearLevel" : 4
+}, {
+  "id" : "STU-1006",
+  "username" : "Sophia Brown",
+  "email" : "sophia.brown@westfield.example",
+  "password" : "demoPass123",
+  "accessLevel" : 0,
+  "creditScore" : 100,
+  "studentNumber" : "STU-1006",
+  "program" : "BSCS",
+  "yearLevel" : 1
+}, {
+  "id" : "STU-2",
+  "username" : "asdf",
+  "email" : "asdf@school.com",
+  "password" : "asdf",
+  "accessLevel" : 3,
+  "creditScore" : 100,
+  "studentNumber" : "asdf",
+  "program" : "asdf",
+  "yearLevel" : 4
+} ]

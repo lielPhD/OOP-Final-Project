@@ -5,6 +5,8 @@ public class ExtensionCord extends Equipment {
     private int maxWatts;
     private double lengthMeters;
 
+    public ExtensionCord() {}
+
     public ExtensionCord(String id, String name, int availableCount, int totalCount, String brand,
                          Status status, Condition condition,
                          int outletCount, int maxWatts, double lengthMeters) {

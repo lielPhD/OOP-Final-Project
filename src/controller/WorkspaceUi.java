@@ -2,11 +2,16 @@ package controller;
 
 import equipments.Camera;
 import equipments.Equipment;
+import equipments.ExtensionCord;
 import equipments.HDMI;
 import equipments.Keyboard;
 import equipments.Laptop;
+import equipments.LaptopCharger;
+import equipments.Mouse;
+import equipments.PhoneCharger;
 import equipments.Projector;
 import equipments.Speaker;
+import equipments.VGA;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -49,8 +54,10 @@ final class WorkspaceUi {
         if (name.contains("ball") || name.contains("volleyball") || name.contains("football")) {
             return "Sports equipment";
         }
-        if (equipment instanceof HDMI || equipment instanceof Keyboard) {
-            return "Accessories";
+        if (equipment instanceof ExtensionCord || equipment instanceof HDMI || equipment instanceof Keyboard
+                || equipment instanceof LaptopCharger || equipment instanceof Mouse
+                || equipment instanceof PhoneCharger || equipment instanceof VGA) {
+            return "Accessories & peripherals";
         }
         return "Other";
     }

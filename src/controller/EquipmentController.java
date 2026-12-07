@@ -120,6 +120,9 @@ public class EquipmentController {
             WorkspaceDialogs.information(equipmentTable, "Remove equipment", "Equipment successfully removed.");
         } catch (IllegalArgumentException | IllegalStateException exception) {
             WorkspaceDialogs.error(equipmentTable, exception.getMessage());
+        } catch (IOException exception) {
+            WorkspaceDialogs.error(equipmentTable, "Equipment was removed but could not be saved: "
+                    + exception.getMessage());
         }
     }
 

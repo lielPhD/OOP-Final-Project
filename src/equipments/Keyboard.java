@@ -7,6 +7,8 @@ public class Keyboard extends Equipment {
     private Connection connection;
     private Type type;
 
+    public Keyboard() {}
+
     public Keyboard(String id, String name, int availableCount, int totalCount, String brand,
                     Status status, Condition condition, Connection connection, Type type) {
         super(id, name, availableCount, totalCount, brand, status, condition, 3);

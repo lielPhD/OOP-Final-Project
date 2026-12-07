@@ -1,7 +1,11 @@
 package users;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public abstract class Borrower extends User {
     private int creditScore;
+
+    public Borrower() {}
 
     public Borrower(String id, String username, String email, String password,
                     int accessLevel, int creditScore) {
@@ -16,6 +20,7 @@ public abstract class Borrower extends User {
     public void deductCredit(int amount) { creditScore -= amount; }
 
     // Credit system: > 50 -> 7 days, <= 50 -> 3 days
+    @JsonIgnore
     public int getMaxBorrowDays() {
         return creditScore > 50 ? 7 : 3;
     }

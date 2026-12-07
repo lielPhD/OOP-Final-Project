@@ -7,6 +7,7 @@ public abstract class User {
     private String password;
     private int accessLevel;
 
+    public User() {}
     public User(String id, String username, String email, String password, int accessLevel) {
         this.id = id;
         this.username = username;

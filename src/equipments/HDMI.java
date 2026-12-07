@@ -6,6 +6,8 @@ public class HDMI extends Equipment {
     private Version version;
     private double lengthMeters;
 
+    public HDMI() {}
+
     public HDMI(String id, String name, int availableCount, int totalCount, String brand,
                 Status status, Condition condition, Version version, double lengthMeters) {
         super(id, name, availableCount, totalCount, brand, status, condition, 3);

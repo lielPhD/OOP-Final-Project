@@ -1,0 +1,12 @@
+[ {
+  "id" : "MOU-001",
+  "name" : "Logitech M185",
+  "availableCount" : 5,
+  "totalCount" : 5,
+  "brand" : "Logitech",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 1,
+  "connection" : "BLUETOOTH",
+  "type" : "OPTICAL"
+} ]

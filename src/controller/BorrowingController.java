@@ -138,6 +138,9 @@ public class BorrowingController {
             borrowingTable.refresh();
         } catch (IllegalArgumentException | IllegalStateException exception) {
             WorkspaceDialogs.error(borrowingTable, exception.getMessage());
+        } catch (IOException exception) {
+            WorkspaceDialogs.error(borrowingTable, "Return was recorded but could not be saved: "
+                    + exception.getMessage());
         }
     }
 

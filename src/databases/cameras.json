@@ -1,0 +1,11 @@
+[ {
+  "id" : "CAM-001",
+  "name" : "Canon EOS 200D",
+  "availableCount" : 3,
+  "totalCount" : 3,
+  "brand" : "Canon",
+  "status" : "AVAILABLE",
+  "condition" : "WORKING",
+  "accessLevel" : 2,
+  "type" : "DSLR"
+} ]

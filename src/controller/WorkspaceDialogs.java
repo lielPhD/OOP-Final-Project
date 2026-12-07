@@ -22,6 +22,7 @@ import reports.Report;
 import users.Borrower;
 import users.User;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -107,6 +108,9 @@ final class WorkspaceDialogs {
         } catch (IllegalArgumentException | IllegalStateException exception) {
             error(owner, exception.getMessage());
             return false;
+        } catch (IOException exception) {
+            error(owner, "Equipment was added but could not be saved: " + exception.getMessage());
+            return false;
         }
     }
 
@@ -145,6 +149,8 @@ final class WorkspaceDialogs {
             }
         } catch (IllegalArgumentException exception) {
             error(owner, "Could not add borrower: " + exception.getMessage());
+        } catch (IOException exception) {
+            error(owner, "Borrower was created but could not be saved: " + exception.getMessage());
         }
     }
 
@@ -189,6 +195,9 @@ final class WorkspaceDialogs {
             return true;
         } catch (IllegalArgumentException | IllegalStateException exception) {
             error(owner, exception.getMessage());
+            return false;
+        } catch (IOException exception) {
+            error(owner, "Borrowing was recorded but could not be saved: " + exception.getMessage());
             return false;
         }
     }
@@ -246,7 +255,7 @@ final class WorkspaceDialogs {
 
     private static Equipment createEquipment(String id, String name, String brand, int count, String category) {
         Equipment.Status status = Equipment.Status.AVAILABLE;
-        Equipment.Condition condition = Equipment.Condition.GOOD;
+        Equipment.Condition condition = Equipment.Condition.WORKING;
         switch (category) {
             case "Laptop":
                 return new Laptop(id, name, count, count, brand, status, condition, Laptop.OperatingSystem.WINDOWS);
