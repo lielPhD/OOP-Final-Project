@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page-body" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.2"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BorrowersController">
+    <padding><Insets top="32.0" right="36.0" bottom="30.0" left="36.0"/></padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="16.0">
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label text="Borrowers" styleClass="page-title"/>
+                        <Label text="Manage student and faculty details in one place." styleClass="page-subtitle"/>
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="addBorrowerButton" text="+   Add borrower" onAction="#addBorrower" styleClass="primary-button"/>
+            </children>
+        </HBox>
+        <VBox spacing="0.0" VBox.vgrow="ALWAYS" styleClass="table-card">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="table-toolbar">
+                    <children>
+                        <Label fx:id="allBorrowersTab" text="All borrowers" onMouseClicked="#showAll"
+                               styleClass="tab-selected"/>
+                        <Label fx:id="studentsTab" text="Students" onMouseClicked="#showStudents"
+                               styleClass="tab-label"/>
+                        <Label fx:id="facultyTab" text="Faculty members" onMouseClicked="#showFaculty"
+                               styleClass="tab-label"/>
+                        <Label fx:id="borrowerSummary" styleClass="toolbar-summary" HBox.hgrow="ALWAYS"/>
+                    </children>
+                </HBox>
+                <HBox spacing="12.0" styleClass="filter-row">
+                    <children>
+                        <TextField fx:id="searchField" promptText="⌕   Search by name, borrower ID or email"
+                                   styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="categoryFilter" promptText="All categories" prefWidth="250.0"
+                                  styleClass="filter-combo"/>
+                    </children>
+                </HBox>
+                <TableView fx:id="borrowersTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="borrowerName" text="Name" prefWidth="190.0"/>
+                        <TableColumn fx:id="borrowerAge" text="Year / ID" prefWidth="105.0"/>
+                        <TableColumn fx:id="borrowerCategory" text="Category" prefWidth="140.0"/>
+                        <TableColumn fx:id="borrowerEmail" text="Email address" prefWidth="260.0"/>
+                        <TableColumn fx:id="borrowerLoans" text="Active loans" prefWidth="100.0"/>
+                        <TableColumn fx:id="borrowerAction" text="Action" prefWidth="130.0"/>
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_LEFT" styleClass="table-footer-row">
+                    <children>
+                        <Label fx:id="borrowerFooter" text="Showing borrowers" styleClass="table-footer"
+                               HBox.hgrow="ALWAYS"/>
+                        <Label text="Registered school borrowers" styleClass="table-footer"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>
