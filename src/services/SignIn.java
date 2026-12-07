@@ -17,24 +17,65 @@ public class SignIn {
     }
 
     public boolean emailExists(String email) {
-        // TODO: Check if email already exists in users list
-        return false;
+        if (email == null) {
+            return false;
+        }
+        String normalizedEmail = email.trim();
+        return users.stream().anyMatch(user -> user.getEmail().equalsIgnoreCase(normalizedEmail));
     }
 
     public Student registerStudent(String id, String username, String email, String password,
                                    String studentNumber, String program, int yearLevel) {
-        // TODO: Validate email uniqueness and add new Student with DEFAULT_CREDIT_SCORE
-        return null;
+        validateRegistration(id, username, email, password);
+        requireText(studentNumber, "Student number");
+        requireText(program, "Program");
+        if (yearLevel < 1) {
+            throw new IllegalArgumentException("Year level must be at least 1.");
+        }
+        Student student = new Student(id, username.trim(), email.trim(), password,
+                DEFAULT_CREDIT_SCORE, studentNumber.trim(), program.trim(), yearLevel);
+        users.add(student);
+        return student;
     }
 
     public Faculty registerFaculty(String id, String username, String email, String password,
                                    String staffId, String department, String college) {
-        // TODO: Validate email uniqueness and add new Faculty with DEFAULT_CREDIT_SCORE
-        return null;
+        validateRegistration(id, username, email, password);
+        requireText(staffId, "Faculty ID");
+        requireText(department, "Department");
+        requireText(college, "College");
+        Faculty faculty = new Faculty(id, username.trim(), email.trim(), password,
+                DEFAULT_CREDIT_SCORE, staffId.trim(), department.trim(), college.trim());
+        users.add(faculty);
+        return faculty;
     }
 
     public Admin registerAdmin(User actor, String id, String username, String email, String password) {
-        // TODO: Ensure actor is an Admin (accessLevel == 1), validate email, and add new Admin
-        return null;
+        if (actor == null || actor.getAccessLevel() != Admin.ACCESS_LEVEL) {
+            throw new IllegalArgumentException("Only an administrator can register another administrator.");
+        }
+        validateRegistration(id, username, email, password);
+        Admin admin = new Admin(id, username.trim(), email.trim(), password);
+        users.add(admin);
+        return admin;
+    }
+
+    private void validateRegistration(String id, String username, String email, String password) {
+        requireText(id, "User ID");
+        requireText(username, "Name");
+        requireText(email, "Email");
+        requireText(password, "Password");
+        if (!email.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            throw new IllegalArgumentException("Enter a valid email address.");
+        }
+        if (emailExists(email)) {
+            throw new IllegalArgumentException("An account with that email already exists.");
+        }
+    }
+
+    private void requireText(String value, String label) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(label + " is required.");
+        }
     }
 }

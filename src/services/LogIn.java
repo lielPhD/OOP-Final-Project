@@ -12,12 +12,23 @@ public class LogIn {
     }
 
     public User authenticate(String email, String password) {
-        // TODO: Find account by email and validate password
-        return null;
+        if (email == null || password == null) {
+            return null;
+        }
+        User user = findByEmail(email);
+        return user != null && user.getPassword().equals(password) ? user : null;
     }
 
     public User findByEmail(String email) {
-        // TODO: Search user list for matching email
+        if (email == null) {
+            return null;
+        }
+        String normalizedEmail = email.trim();
+        for (User user : users) {
+            if (user.getEmail().equalsIgnoreCase(normalizedEmail)) {
+                return user;
+            }
+        }
         return null;
     }
 }
