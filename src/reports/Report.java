@@ -11,6 +11,7 @@ public class Report {
     private LocalDate dueDate;
     private LocalDate returnDate; // null until returned
 
+    public Report() {}
     public Report(String reportId, String borrowerId, String equipmentId, String purpose) {
         this.reportId = reportId;
         this.borrowerId = borrowerId;
@@ -25,6 +26,11 @@ public class Report {
     public LocalDate getBorrowDate() { return borrowDate; }
     public LocalDate getDueDate() { return dueDate; }
     public LocalDate getReturnDate() { return returnDate; }
+
+    public void setReportId(String reportId) { this.reportId = reportId; }
+    public void setBorrowerId(String borrowerId) { this.borrowerId = borrowerId; }
+    public void setEquipmentId(String equipmentId) { this.equipmentId = equipmentId; }
+    public void setPurpose(String purpose) { this.purpose = purpose; }
 
     public void setBorrowDate(LocalDate borrowDate) { this.borrowDate = borrowDate; }
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }

@@ -1,5 +1,8 @@
 package controller;
 
+import dbinterfaces.EquipmentRepository;
+import dbinterfaces.ReportRepository;
+import dbinterfaces.UserRepository;
 import equipments.Equipment;
 import equipments.Camera;
 import equipments.HDMI;
@@ -17,6 +20,7 @@ import users.Faculty;
 import users.Student;
 import users.User;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -33,12 +37,17 @@ public class AppController {
     private final AtomicLong userIds = new AtomicLong();
     private User currentUser;
 
-    public AppController() {
+    private final UserRepository userRepository = new UserRepository();
+    private final EquipmentRepository equipmentRepository = new EquipmentRepository();
+    private final ReportRepository reportRepository = new ReportRepository();
+
+    public AppController() throws IOException {
         users.add(new Admin("ADM-1", "sysadmin", "admin@school.edu", "admin123"));
         logIn = new LogIn(users);
         signIn = new SignIn(users);
         borrowingService = new BorrowingService(users, equipments, reports);
         seedWorkspace();
+        seedWorkspaceFromJSON();
     }
 
     public User authenticate(String email, String password) {
@@ -224,7 +233,23 @@ public class AppController {
         borrowingService.seedLoan(borrower.getId(), equipment.getId(), purpose, borrowDate, dueDate, null);
     }
 
-    private void seedWorkspaceFromJSON() {
+    private void seedWorkspaceFromJSON() throws IOException {
+        users.addAll(userRepository.getAdmins());
+        users.addAll(userRepository.getFaculties());
+        users.addAll(userRepository.getStudents());
 
+        equipments.addAll(equipmentRepository.loadCameras());
+        equipments.addAll(equipmentRepository.loadExtensionCords());
+        equipments.addAll(equipmentRepository.loadHDMIs());
+        equipments.addAll(equipmentRepository.loadKeyboards());
+        equipments.addAll(equipmentRepository.loadLaptops());
+        equipments.addAll(equipmentRepository.loadLaptopChargers());
+        equipments.addAll(equipmentRepository.loadMouse());
+        equipments.addAll(equipmentRepository.loadPhoneChargers());
+        equipments.addAll(equipmentRepository.loadProjectors());
+        equipments.addAll(equipmentRepository.loadSpeakers());
+        equipments.addAll(equipmentRepository.loadVGAs());
+
+        reports.addAll(reportRepository.findAll());
     }
 }

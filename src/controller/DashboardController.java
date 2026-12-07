@@ -11,6 +11,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import reports.Report;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -41,7 +42,7 @@ public class DashboardController {
     @FXML private Label noticeTitle;
     @FXML private Label noticeMessage;
 
-    public DashboardController() {
+    public DashboardController() throws IOException {
         this(new AppController(), () -> { });
     }
 

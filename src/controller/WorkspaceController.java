@@ -48,7 +48,7 @@ public class WorkspaceController {
     @FXML
     private Label brandIcon;
 
-    public WorkspaceController() {
+    public WorkspaceController() throws IOException {
         this(new AppController(), () -> { });
     }
 

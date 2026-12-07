@@ -15,6 +15,9 @@ import java.io.IOException;
 public class EquipDeskApp extends Application {
     private final AppController appController = new AppController();
 
+    public EquipDeskApp() throws IOException {
+    }
+
     public static void main(String[] args) {
         launch(args);
     }

@@ -11,6 +11,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import reports.Report;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -43,7 +44,7 @@ public class BorrowingController {
     @FXML private Label asOfDate;
     @FXML private javafx.scene.control.Button newBorrowingButton;
 
-    public BorrowingController() {
+    public BorrowingController() throws IOException {
         this(new AppController(), false);
     }
 

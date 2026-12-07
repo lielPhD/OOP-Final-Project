@@ -3,6 +3,7 @@ package dbinterfaces;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,6 +16,8 @@ abstract class JsonRepository {
     protected static final String DB_DIR = "src/databases/";
 
     protected final ObjectMapper mapper = new ObjectMapper()
+            .registerModule(new JavaTimeModule())
+            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)  // "2026-12-07" instead of [2026,12,7]
             .enable(SerializationFeature.INDENT_OUTPUT);
 
     protected <T> List<T> load(String fileName, Class<T> type) throws IOException {

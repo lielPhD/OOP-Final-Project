@@ -14,6 +14,7 @@ import users.Faculty;
 import users.Student;
 import users.User;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -40,7 +41,7 @@ public class BorrowersController {
     @FXML private Label borrowerFooter;
     @FXML private javafx.scene.control.Button addBorrowerButton;
 
-    public BorrowersController() {
+    public BorrowersController() throws IOException {
         this(new AppController());
     }
 

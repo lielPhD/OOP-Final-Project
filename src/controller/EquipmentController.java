@@ -13,6 +13,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -41,7 +42,7 @@ public class EquipmentController {
     @FXML private Label equipmentSummary;
     @FXML private Label equipmentFooter;
 
-    public EquipmentController() {
+    public EquipmentController() throws IOException {
         this(new AppController());
     }
 

@@ -13,6 +13,8 @@ import users.Faculty;
 import users.Student;
 import users.User;
 
+import java.io.IOException;
+
 public class LoginController {
     private final AppController appController;
     private final Runnable openWorkspace;
@@ -64,7 +66,7 @@ public class LoginController {
     @FXML
     private Label signupFeedback;
 
-    public LoginController() {
+    public LoginController() throws IOException {
         this(new AppController(), () -> { });
     }
 
