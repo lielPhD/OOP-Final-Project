@@ -390,11 +390,13 @@
 }
 
 .availability-bar > .bar {
-    -fx-background-color: #24a383;
+    -fx-background-color: linear-gradient(to right, #24a383, #55d6aa);
+    -fx-background-insets: 1;
 }
 
 .availability-bar > .track {
-    -fx-background-color: #1a2320;
+    -fx-background-color: #263630;
+    -fx-background-insets: 0;
 }
 
 /* Status pills */

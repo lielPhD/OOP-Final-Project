@@ -25,7 +25,7 @@
                     </children>
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button fx:id="addBorrowerButton" text="+   Add borrower" onAction="#addBorrower" styleClass="primary-button"/>
+                <Button fx:id="removeBorrowerButton" text="−   Remove borrower" onAction="#removeBorrower" styleClass="primary-button"/>
             </children>
         </HBox>
         <VBox spacing="0.0" VBox.vgrow="ALWAYS" styleClass="table-card">

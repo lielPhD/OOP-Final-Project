@@ -610,7 +610,7 @@
 }
 
 .availability-row {
-    -fx-spacing: 6;
+    -fx-spacing: 8;
 }
 
 .availability-name, .availability-count {
@@ -623,13 +623,21 @@
 }
 
 .availability-bar > .bar {
-    -fx-background-color: #176e59;
-    -fx-background-radius: 4;
+    -fx-background-color: linear-gradient(to right, #176e59, #39a987);
+    -fx-background-insets: 1;
+    -fx-background-radius: 6;
 }
 
 .availability-bar > .track {
-    -fx-background-color: #e9efec;
-    -fx-background-radius: 4;
+    -fx-background-color: #e5eeea;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+
+.availability-bar {
+    -fx-pref-height: 10;
+    -fx-min-height: 10;
+    -fx-max-height: 10;
 }
 
 .context-menu {

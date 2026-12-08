@@ -26,7 +26,7 @@
                 <HBox alignment="CENTER_RIGHT" spacing="12.0" HBox.hgrow="ALWAYS">
                     <children>
                         <Label fx:id="currentDate" styleClass="date-pill"/>
-                        <Button fx:id="newBorrowingButton" text="+   New borrowing" onAction="#newBorrowing" styleClass="primary-button"/>
+                        <Button fx:id="newBorrowingButton" text="+   Borrow Equipment" onAction="#newBorrowing" styleClass="primary-button"/>
                     </children>
                 </HBox>
             </children>
