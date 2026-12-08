@@ -57,6 +57,7 @@ public class BorrowingController {
     @FXML
     private void initialize() {
         boolean admin = appController.isAdmin();
+        borrowingTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         if (history) {
             pageTitle.setText("Borrowing history");
             pageSubtitle.setText("Review equipment loans and returns across the school.");

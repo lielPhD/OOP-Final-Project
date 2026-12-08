@@ -152,6 +152,23 @@ public class AppController {
         return removed;
     }
 
+    public boolean removeBorrower(String borrowerId) throws IOException {
+        requireAdmin();
+        User borrower = users.stream()
+                .filter(user -> user.getId().equals(borrowerId) && user instanceof Borrower)
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Borrower not found: " + borrowerId));
+        boolean hasOpenBorrowing = reports.stream()
+                .anyMatch(report -> report.getBorrowerId().equals(borrowerId) && report.getReturnDate() == null);
+        if (hasOpenBorrowing) {
+            throw new IllegalStateException(
+                    "This borrower has outstanding borrowing requests or loans. Close them before removing the account.");
+        }
+        users.remove(borrower);
+        saveState();
+        return true;
+    }
+
     public boolean verifyFacultyId(String facultyId) {
         if (!(currentUser instanceof Faculty) || facultyId == null) {
             return false;

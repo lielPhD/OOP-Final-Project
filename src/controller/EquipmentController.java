@@ -52,6 +52,7 @@ public class EquipmentController {
 
     @FXML
     private void initialize() {
+        equipmentTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         WorkspaceUi.stringColumn(equipmentName, item -> item.getName() + "\n" + item.getId()
                 + " · " + item.getBrand());
         WorkspaceUi.stringColumn(equipmentCategory, WorkspaceUi::category);

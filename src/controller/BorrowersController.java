@@ -4,6 +4,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -39,7 +42,7 @@ public class BorrowersController {
     @FXML private Label facultyTab;
     @FXML private Label borrowerSummary;
     @FXML private Label borrowerFooter;
-    @FXML private javafx.scene.control.Button addBorrowerButton;
+    @FXML private Button removeBorrowerButton;
 
     public BorrowersController() throws IOException {
         this(new AppController());
@@ -52,6 +55,7 @@ public class BorrowersController {
     @FXML
     private void initialize() {
         boolean admin = appController.isAdmin();
+        borrowersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         WorkspaceUi.stringColumn(borrowerName, user -> user.getUsername() + "\n" + user.getId());
         WorkspaceUi.stringColumn(borrowerAge, WorkspaceUi::userDetails);
         WorkspaceUi.stringColumn(borrowerCategory, WorkspaceUi::userCategory);
@@ -61,8 +65,11 @@ public class BorrowersController {
         borrowerAction.setCellFactory(WorkspaceUi.<User, String>buttonCell("View profile", null,
                 user -> WorkspaceDialogs.profile(user, borrowersTable)));
         borrowerAction.setVisible(admin);
-        addBorrowerButton.setVisible(admin);
-        addBorrowerButton.setManaged(admin);
+        removeBorrowerButton.setVisible(admin);
+        removeBorrowerButton.setManaged(admin);
+        removeBorrowerButton.setDisable(true);
+        borrowersTable.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldValue, selected) -> removeBorrowerButton.setDisable(selected == null));
 
         categoryFilter.getItems().addAll("All categories", "Student", "Faculty member");
         categoryFilter.setValue("All categories");
@@ -80,13 +87,35 @@ public class BorrowersController {
     @FXML private void showFaculty() { selectedType = "Faculty member"; updateTabStyle(facultyTab); refreshFilter(); }
 
     @FXML
-    private void addBorrower() {
+    private void removeBorrower() {
         if (!appController.isAdmin()) {
             return;
         }
-        WorkspaceDialogs.addBorrower(appController, borrowersTable);
-        borrowerItems.setAll(borrowers());
-        refreshFilter();
+        User borrower = borrowersTable.getSelectionModel().getSelectedItem();
+        if (borrower == null) {
+            return;
+        }
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION,
+                "Remove " + borrower.getUsername() + " from registered borrowers?\n"
+                        + "Borrowing history will be retained.",
+                ButtonType.OK, ButtonType.CANCEL);
+        ThemeManager.styleDialog(confirmation.getDialogPane());
+        confirmation.setHeaderText("Remove borrower");
+        confirmation.initOwner(borrowersTable.getScene().getWindow());
+        if (confirmation.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
+        try {
+            appController.removeBorrower(borrower.getId());
+            borrowerItems.setAll(borrowers());
+            borrowersTable.getSelectionModel().clearSelection();
+            refreshFilter();
+        } catch (IllegalArgumentException | IllegalStateException exception) {
+            WorkspaceDialogs.error(borrowersTable, exception.getMessage());
+        } catch (IOException exception) {
+            WorkspaceDialogs.error(borrowersTable, "Borrower was removed but could not be saved: "
+                    + exception.getMessage());
+        }
     }
 
     private List<User> borrowers() {

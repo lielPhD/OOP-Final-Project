@@ -15,7 +15,6 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import reports.Report;
@@ -111,46 +110,6 @@ final class WorkspaceDialogs {
         } catch (IOException exception) {
             error(owner, "Equipment was added but could not be saved: " + exception.getMessage());
             return false;
-        }
-    }
-
-    static void addBorrower(AppController app, Node owner) {
-        Dialog<ButtonType> dialog = dialog(owner, "Add borrower");
-        TextField name = new TextField();
-        TextField email = new TextField();
-        ComboBox<String> type = new ComboBox<>();
-        type.getItems().addAll("Student", "Faculty");
-        type.setValue("Student");
-        TextField schoolId = new TextField();
-        TextField programOrDepartment = new TextField();
-        TextField yearOrCollege = new TextField();
-        PasswordField password = new PasswordField();
-        password.setPromptText("Set a temporary password");
-        GridPane form = form();
-        addRow(form, 0, "Full name", name);
-        addRow(form, 1, "School email", email);
-        addRow(form, 2, "Borrower type", type);
-        addRow(form, 3, "Student / faculty ID", schoolId);
-        addRow(form, 4, "Program / department", programOrDepartment);
-        addRow(form, 5, "Year level / college", yearOrCollege);
-        addRow(form, 6, "Temporary password", password);
-        dialog.getDialogPane().setContent(form);
-        if (dialog.showAndWait().orElse(ButtonType.CANCEL) != SAVE) {
-            return;
-        }
-        try {
-            if ("Student".equals(type.getValue())) {
-                int year = Integer.parseInt(yearOrCollege.getText().trim());
-                app.registerStudent(name.getText(), email.getText(), password.getText(),
-                        schoolId.getText(), programOrDepartment.getText(), year);
-            } else {
-                app.registerFaculty(name.getText(), email.getText(), password.getText(),
-                        schoolId.getText(), programOrDepartment.getText(), yearOrCollege.getText());
-            }
-        } catch (IllegalArgumentException exception) {
-            error(owner, "Could not add borrower: " + exception.getMessage());
-        } catch (IOException exception) {
-            error(owner, "Borrower was created but could not be saved: " + exception.getMessage());
         }
     }
 

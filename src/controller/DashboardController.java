@@ -54,6 +54,7 @@ public class DashboardController {
     @FXML
     private void initialize() {
         boolean canBorrow = !appController.isAdmin();
+        activityTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         newBorrowingButton.setVisible(canBorrow);
         newBorrowingButton.setManaged(canBorrow);
         if (appController.getCurrentUser() != null) {
@@ -122,9 +123,9 @@ public class DashboardController {
             Label ratio = new Label(count[0] + " / " + count[1]);
             ratio.getStyleClass().add("availability-count");
             HBox heading = new HBox(name, ratio);
-            HBox.setHgrow(name, javafx.scene.layout.Priority.ALWAYS);
+            HBox.setHgrow(ratio, javafx.scene.layout.Priority.ALWAYS);
             ratio.setMaxWidth(Double.MAX_VALUE);
-            ratio.setStyle("-fx-alignment: center-right;");
+            ratio.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
             ProgressBar bar = new ProgressBar(count[1] == 0 ? 0 : (double) count[0] / count[1]);
             bar.setMaxWidth(Double.MAX_VALUE);
             bar.setPrefHeight(7);
