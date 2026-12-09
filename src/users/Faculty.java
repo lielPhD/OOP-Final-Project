@@ -17,6 +17,9 @@ public class Faculty extends Borrower {
         this.college = college;
     }
 
+    @Override
+    public int getAccessLevel() { return ACCESS_LEVEL; }
+
     public String getStaffId() { return staffId; }
     public String getDepartment() { return department; }
     public String getCollege() { return college; }

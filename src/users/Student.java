@@ -17,6 +17,9 @@ public class Student extends Borrower {
         this.yearLevel = yearLevel;
     }
 
+    @Override
+    public int getAccessLevel() { return ACCESS_LEVEL; }
+
     public String getStudentNumber() { return studentNumber; }
     public String getProgram() { return program; }
     public int getYearLevel() { return yearLevel; }

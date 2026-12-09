@@ -38,7 +38,7 @@ public class BorrowingService {
         if (!(user instanceof Borrower)) {
             throw new IllegalArgumentException("A borrower account is required to borrow equipment.");
         }
-        if (equipment.getAccessLevel() < user.getAccessLevel()) {
+        if (user.getAccessLevel() < equipment.getAccessLevel()) {
             throw new IllegalArgumentException("Your account is not allowed to borrow this equipment.");
         }
         if (equipment.getAvailableCount() < 1) {
