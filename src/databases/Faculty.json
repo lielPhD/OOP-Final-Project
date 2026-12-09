@@ -3,7 +3,7 @@
   "username" : "Sarah Williams",
   "email" : "sarah.williams@westfield.example",
   "password" : "demoPass123",
-  "accessLevel" : 0,
+  "accessLevel" : 2,
   "creditScore" : 100,
   "staffId" : "FAC-0021",
   "department" : "Science",
@@ -13,7 +13,7 @@
   "username" : "James Wilson",
   "email" : "james.wilson@westfield.example",
   "password" : "demoPass123",
-  "accessLevel" : 0,
+  "accessLevel" : 2,
   "creditScore" : 100,
   "staffId" : "FAC-0022",
   "department" : "Music",
@@ -28,4 +28,14 @@
   "staffId" : "fac-1234",
   "department" : "asdf",
   "college" : "asdf"
+}, {
+  "id" : "FAC-2",
+  "username" : "Amr Calaor",
+  "email" : "amr@stamariacollege.edu",
+  "password" : "12345678",
+  "accessLevel" : 2,
+  "creditScore" : 100,
+  "staffId" : "FAC-0023",
+  "department" : "DIT",
+  "college" : "CEIT"
 } ]

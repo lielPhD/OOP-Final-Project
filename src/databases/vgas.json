@@ -1,10 +1,10 @@
 [ {
   "id" : "VGA-001",
   "name" : "VGA Cable 1.5m",
-  "availableCount" : 0,
+  "availableCount" : 3,
   "totalCount" : 3,
   "brand" : "Generic",
-  "status" : "BORROWED",
+  "status" : "AVAILABLE",
   "condition" : "DAMAGED",
   "accessLevel" : 1,
   "lengthMeters" : 1.5

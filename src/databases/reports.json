@@ -14,4 +14,28 @@
   "borrowDate" : "2026-12-08",
   "dueDate" : "2026-12-15",
   "returnDate" : "2026-12-08"
+}, {
+  "reportId" : "R-ff7ed169-6f5c-4a5a-8ccb-ca81c2c8a4af",
+  "borrowerId" : "STU-1001",
+  "equipmentId" : "LCH-001",
+  "purpose" : "Charger",
+  "borrowDate" : "2026-12-08",
+  "dueDate" : "2026-12-15",
+  "returnDate" : "2026-12-09"
+}, {
+  "reportId" : "R-ec49830e-dc48-44ca-b327-c1f7b0b221b5",
+  "borrowerId" : "STU-1002",
+  "equipmentId" : "PCH-001",
+  "purpose" : "charger",
+  "borrowDate" : "2026-12-08",
+  "dueDate" : "2026-12-15",
+  "returnDate" : "2026-12-09"
+}, {
+  "reportId" : "R-9e947c71-7a16-4844-821e-99513f5bac4c",
+  "borrowerId" : "STU-1",
+  "equipmentId" : "CAM-001",
+  "purpose" : "lll",
+  "borrowDate" : "2026-12-09",
+  "dueDate" : "2026-12-16",
+  "returnDate" : "2026-12-09"
 } ]
