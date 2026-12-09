@@ -1,35 +1,5 @@
 [ {
-  "id" : "FAC-0021",
-  "username" : "Sarah Williams",
-  "email" : "sarah.williams@westfield.example",
-  "password" : "demoPass123",
-  "accessLevel" : 2,
-  "creditScore" : 100,
-  "staffId" : "FAC-0021",
-  "department" : "Science",
-  "college" : "STEM"
-}, {
-  "id" : "FAC-0022",
-  "username" : "James Wilson",
-  "email" : "james.wilson@westfield.example",
-  "password" : "demoPass123",
-  "accessLevel" : 2,
-  "creditScore" : 100,
-  "staffId" : "FAC-0022",
-  "department" : "Music",
-  "college" : "Arts"
-}, {
-  "id" : "FAC-2",
-  "username" : "asdf",
-  "email" : "asdf@asdf.com",
-  "password" : "asdfasdf",
-  "accessLevel" : 2,
-  "creditScore" : 104,
-  "staffId" : "fac-1234",
-  "department" : "asdf",
-  "college" : "asdf"
-}, {
-  "id" : "FAC-2",
+  "id" : "FAC-0004",
   "username" : "Amr Calaor",
   "email" : "amr@stamariacollege.edu",
   "password" : "12345678",

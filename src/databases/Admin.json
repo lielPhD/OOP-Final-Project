@@ -1,7 +1,7 @@
 [ {
   "id" : "ADM-1",
-  "username" : "sysadmin",
+  "username" : "admin",
   "email" : "admin",
-  "password" : "asdf",
+  "password" : "admin1234",
   "accessLevel" : 0
 } ]

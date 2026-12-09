@@ -168,8 +168,10 @@ public class LoginController {
                 registered = appController.registerFaculty(signupName.getText(), signupEmail.getText(), password,
                         facultyStaffId.getText(), facultyDepartment.getText(), facultyCollege.getText());
             }
-            showFeedback(signupFeedback, "Account created for " + registered.getUsername() + ". You can now log in.",
-                    false);
+            WorkspaceDialogs.information(signupForm, "Sign up successful",
+                    "Account created for " + registered.getUsername() + ". You can now log in.");
+            loginEmail.setText(registered.getEmail());
+            showLogin();
         } catch (IllegalArgumentException exception) {
             showFeedback(signupFeedback, exception.getMessage(), true);
         } catch (IOException exception) {

@@ -83,7 +83,7 @@ final class WorkspaceUi {
     static String userDetails(User user) {
         if (user instanceof Student) {
             Student student = (Student) user;
-            return student.getStudentNumber() + " · Grade " + student.getYearLevel();
+            return student.getStudentNumber() + " · Year " + student.getYearLevel();
         }
         if (user instanceof Faculty) {
             Faculty faculty = (Faculty) user;

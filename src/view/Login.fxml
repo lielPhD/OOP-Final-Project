@@ -190,8 +190,10 @@
                                 </VBox>
                                 <VBox spacing="5.0">
                                     <children>
-                                        <Label text="Year level" styleClass="field-label"/>
-                                        <TextField fx:id="studentYear" promptText="Enter your year level" styleClass="input"/>
+                                        <Label text="College year" styleClass="field-label"/>
+                                        <TextField fx:id="studentYear"
+                                                   promptText="Enter college year (e.g. 2 for second year)"
+                                                   styleClass="input"/>
                                     </children>
                                 </VBox>
                             </children>

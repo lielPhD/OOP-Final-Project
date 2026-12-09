@@ -1,6 +1,7 @@
 package services;
 
 import users.Admin;
+import users.Borrower;
 import users.Faculty;
 import users.Student;
 import users.User;
@@ -8,7 +9,7 @@ import users.User;
 import java.util.List;
 
 public class SignIn {
-    public static final int DEFAULT_CREDIT_SCORE = 100;
+    public static final int DEFAULT_CREDIT_SCORE = Borrower.MAX_CREDIT_SCORE;
 
     private List<User> users;
 
@@ -65,6 +66,9 @@ public class SignIn {
         requireText(username, "Name");
         requireText(email, "Email");
         requireText(password, "Password");
+        if (users.stream().anyMatch(user -> id.trim().equalsIgnoreCase(user.getId()))) {
+            throw new IllegalArgumentException("An account with that ID already exists.");
+        }
         if (!email.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             throw new IllegalArgumentException("Enter a valid email address.");
         }

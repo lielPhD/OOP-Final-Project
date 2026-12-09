@@ -31,7 +31,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Locale;
 
 public class AppController {
     private final List<User> users = new ArrayList<>();
@@ -40,7 +40,6 @@ public class AppController {
     private final LogIn logIn;
     private final SignIn signIn;
     private final BorrowingService borrowingService;
-    private final AtomicLong userIds = new AtomicLong();
     private User currentUser;
 
     private final UserRepository userRepository = new UserRepository();
@@ -208,7 +207,25 @@ public class AppController {
     }
 
     private String nextUserId(String prefix) {
-        return prefix + "-" + userIds.incrementAndGet();
+        String prefixWithSeparator = prefix + "-";
+        long lastSequence = users.stream()
+                .map(User::getId)
+                .filter(id -> id != null && id.regionMatches(true, 0, prefixWithSeparator, 0,
+                        prefixWithSeparator.length()))
+                .map(id -> id.substring(prefixWithSeparator.length()))
+                .filter(suffix -> suffix.matches("\\d+"))
+                .mapToLong(Long::parseLong)
+                .max()
+                .orElse(0L);
+        String candidate;
+        do {
+            candidate = String.format(Locale.ROOT, "%s-%04d", prefix, ++lastSequence);
+        } while (userIdExists(candidate));
+        return candidate;
+    }
+
+    private boolean userIdExists(String id) {
+        return users.stream().anyMatch(user -> id.equalsIgnoreCase(user.getId()));
     }
 
     private void requireAdmin() {
@@ -228,53 +245,6 @@ public class AppController {
             return;
         }
         throw new IllegalStateException("Only an administrator and faculty members can add or remove equipment.");
-    }
-
-    // pwede na ito tanggalin
-    private void seedWorkspace() {
-        Student oliver = new Student("STU-1001", "Oliver Chen", "oliver.chen@westfield.example",
-                "demoPass123", 100, "STU-1001", "Grade 10", 10);
-        Student amelia = new Student("STU-1002", "Amelia Davis", "amelia.davis@westfield.example",
-                "demoPass123", 100, "STU-1002", "Grade 11", 11);
-        Student noah = new Student("STU-1003", "Noah Johnson", "noah.johnson@westfield.example",
-                "demoPass123", 100, "STU-1003", "Grade 9", 9);
-        Student emma = new Student("STU-1004", "Emma Thompson", "emma.thompson@westfield.example",
-                "demoPass123", 100, "STU-1004", "Grade 10", 10);
-        Student liam = new Student("STU-1005", "Liam Martinez", "liam.martinez@westfield.example",
-                "demoPass123", 100, "STU-1005", "Grade 12", 12);
-        Student sophia = new Student("STU-1006", "Sophia Brown", "sophia.brown@westfield.example",
-                "demoPass123", 100, "STU-1006", "Grade 8", 8);
-        Faculty sarah = new Faculty("FAC-0021", "Sarah Williams", "sarah.williams@westfield.example",
-                "demoPass123", 100, "FAC-0021", "Science", "STEM");
-        Faculty james = new Faculty("FAC-0022", "James Wilson", "james.wilson@westfield.example",
-                "demoPass123", 100, "FAC-0022", "Music", "Arts");
-        users.addAll(List.of(oliver, amelia, noah, emma, liam, sophia, sarah, james));
-
-        Equipment laptop = new Laptop("LAP-024", "Dell Latitude 5420", 5, 6, "Dell",
-                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Laptop.OperatingSystem.WINDOWS);
-        Equipment camera = new Camera("CAM-012", "Canon EOS 2000D", 3, 3, "Canon",
-                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Camera.Type.DSLR);
-        Equipment projector = new Projector("PRJ-008", "Epson EB-X49", 2, 2, "Epson",
-                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Projector.Connection.HDMI);
-        Equipment speaker = new Speaker("AUD-006", "JBL portable speaker", 4, 4, "JBL",
-                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Speaker.PowerType.BATTERY);
-        Equipment keyboard = new Keyboard("KBD-004", "Wireless keyboard", 2, 2, "Logitech",
-                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, Keyboard.Connection.WIRED,
-                Keyboard.Type.MEMBRANE);
-        Equipment cables = new HDMI("HDMI-010", "HDMI cable 2m", 5, 5, "Belkin",
-                Equipment.Status.AVAILABLE, Equipment.Condition.WORKING, HDMI.Version.V2_0, 2.0);
-        equipments.addAll(List.of(laptop, camera, projector, speaker, keyboard, cables));
-
-        addSeedLoan(oliver, camera, "Class presentation", LocalDate.now().minusDays(7), LocalDate.now().minusDays(2));
-        addSeedLoan(sarah, projector, "Science lesson", LocalDate.now().minusDays(2), LocalDate.now().plusDays(1));
-        addSeedLoan(sarah, laptop, "Coursework", LocalDate.now().minusDays(1), LocalDate.now());
-        addSeedLoan(noah, speaker, "School event", LocalDate.now().minusDays(1), LocalDate.now());
-        addSeedLoan(james, keyboard, "Music room", LocalDate.now(), LocalDate.now().plusDays(2));
-        addSeedLoan(emma, cables, "Media class setup", LocalDate.now(), LocalDate.now().plusDays(7));
-        borrowingService.seedLoan(amelia.getId(), speaker.getId(), "Debate club session",
-                LocalDate.now().minusDays(10), LocalDate.now().minusDays(3), LocalDate.now().minusDays(4));
-        borrowingService.seedLoan(liam.getId(), camera.getId(), "Yearbook photos",
-                LocalDate.now().minusDays(12), LocalDate.now().minusDays(5), LocalDate.now().minusDays(3));
     }
 
     private void addSeedLoan(User borrower, Equipment equipment, String purpose,
