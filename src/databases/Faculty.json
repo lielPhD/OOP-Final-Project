@@ -1,11 +1,11 @@
 [ {
-  "id" : "FAC-0004",
+  "id" : "FAC-0001",
   "username" : "Amr Calaor",
   "email" : "amr@stamariacollege.edu",
   "password" : "12345678",
   "accessLevel" : 2,
   "creditScore" : 100,
-  "staffId" : "FAC-0023",
+  "staffId" : "676767",
   "department" : "DIT",
   "college" : "CEIT"
 } ]

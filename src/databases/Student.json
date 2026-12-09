@@ -1,4 +1,4 @@
-[{
+[ {
   "id" : "STU-0001",
   "username" : "Prince Janrel Robis",
   "email" : "princejanrel@stamariacollege.edu",
@@ -19,7 +19,7 @@
   "program" : "BSIT",
   "yearLevel" : 2
 }, {
-  "id" : "STU-003",
+  "id" : "STU-0003",
   "username" : "Brian Trimotcha",
   "email" : "brian@stamariacollege.edu",
   "password" : "12345678",
