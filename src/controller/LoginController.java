@@ -8,7 +8,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.SVGPath;
 import users.Faculty;
 import users.Student;
 import users.User;
@@ -16,9 +18,17 @@ import users.User;
 import java.io.IOException;
 
 public class LoginController {
+    private static final String SUN_ICON_PATH =
+            "M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8Z M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 "
+            + "M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41-1.41";
+    private static final String MOON_ICON_PATH =
+            "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z";
+
     private final AppController appController;
     private final Runnable openWorkspace;
 
+    @FXML
+    private Button loginThemeToggleButton;
     @FXML
     private VBox loginForm;
     @FXML
@@ -80,6 +90,26 @@ public class LoginController {
         accountType.getItems().addAll("Student", "Faculty");
         accountType.setValue("Student");
         updateAccountFields();
+        updateThemeIcon();
+    }
+
+    @FXML
+    private void toggleTheme() {
+        if (loginThemeToggleButton.getScene() != null) {
+            ThemeManager.setDarkMode(loginThemeToggleButton.getScene(), !ThemeManager.isDarkMode());
+            updateThemeIcon();
+        }
+    }
+
+    private void updateThemeIcon() {
+        boolean darkMode = ThemeManager.isDarkMode();
+        SVGPath themeIcon = new SVGPath();
+        themeIcon.setContent(darkMode ? MOON_ICON_PATH : SUN_ICON_PATH);
+        themeIcon.getStyleClass().add("theme-icon");
+        loginThemeToggleButton.setGraphic(themeIcon);
+        loginThemeToggleButton.setAccessibleText(darkMode ? "Switch to light mode" : "Switch to dark mode");
+        loginThemeToggleButton.setTooltip(
+                new Tooltip(darkMode ? "Switch to light mode" : "Switch to dark mode"));
     }
 
     @FXML

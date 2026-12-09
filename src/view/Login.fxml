@@ -91,6 +91,8 @@
                 <Insets top="36.0" right="54.0" bottom="32.0" left="54.0"/>
             </padding>
             <children>
+                <Button fx:id="loginThemeToggleButton" onAction="#toggleTheme"
+                        styleClass="theme-toggle-button" StackPane.alignment="TOP_RIGHT"/>
                 <VBox fx:id="loginForm" maxWidth="430.0" spacing="13.0" alignment="CENTER_LEFT">
                     <children>
                         <VBox spacing="7.0" styleClass="form-heading">
